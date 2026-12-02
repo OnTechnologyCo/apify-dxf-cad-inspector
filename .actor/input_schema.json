@@ -1,0 +1,53 @@
+{
+  "title": "DXF CAD Inspector & Generator Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Operation Mode",
+      "type": "string",
+      "description": "Choose 'inspect' to parse an existing ASCII DXF into structured geometry/BOM/SVG, or 'generate' to create a standard AutoCAD DXF + SVG from JSON shapes.",
+      "enum": ["inspect", "generate"],
+      "default": "inspect",
+      "editor": "select"
+    },
+    "dxfUrl": {
+      "title": "DXF File URL (for inspect mode)",
+      "type": "string",
+      "description": "Public HTTP/HTTPS URL to an ASCII .dxf drawing.",
+      "editor": "textfield"
+    },
+    "dxfContent": {
+      "title": "Raw ASCII DXF Content (for inspect mode)",
+      "type": "string",
+      "description": "Optional inline ASCII DXF text (alternative to dxfUrl).",
+      "editor": "textarea"
+    },
+    "units": {
+      "title": "Drawing Units",
+      "type": "string",
+      "enum": ["Millimeters", "Inches", "Meters"],
+      "default": "Millimeters",
+      "editor": "select"
+    },
+    "shapes": {
+      "title": "JSON Shapes Array (for generate mode)",
+      "type": "array",
+      "description": "List of shapes to generate into DXF + SVG. Supported types: rectangle (x,y,width,height), circle (cx,cy,r), line (x1,y1,x2,y2), polyline (points,closed), text (x,y,text,height).",
+      "editor": "json",
+      "default": [
+        {"type": "rectangle", "x": 0, "y": 0, "width": 200, "height": 120, "layer": "PLATE", "color": 4},
+        {"type": "circle", "cx": 20, "cy": 20, "r": 5, "layer": "HOLES", "color": 2},
+        {"type": "circle", "cx": 180, "cy": 20, "r": 5, "layer": "HOLES", "color": 2},
+        {"type": "circle", "cx": 20, "cy": 100, "r": 5, "layer": "HOLES", "color": 2},
+        {"type": "circle", "cx": 180, "cy": 100, "r": 5, "layer": "HOLES", "color": 2}
+      ]
+    },
+    "includeSvg": {
+      "title": "Generate Blueprint SVG Preview",
+      "type": "boolean",
+      "description": "Render a clean blueprint SVG preview and store it in Key-Value Store.",
+      "default": true
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "dxf-processed": {
+    "eventTitle": "DXF Drawing Inspected or Generated",
+    "eventDescription": "Charged once per DXF CAD drawing analyzed (geometry/BOM/cut-length/SVG) or generated from JSON shapes.",
+    "eventPriceUsd": 0.01
+  }
+}

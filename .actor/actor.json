@@ -1,0 +1,29 @@
+{
+  "actorSpecification": 1,
+  "name": "dxf-cad-inspector-and-generator",
+  "title": "DXF CAD Drawing Inspector, BOM Extractor & Generator (MCP Ready)",
+  "description": "Parse standard AutoCAD ASCII DXF drawings into structured JSON geometry (layers, extents, circle/hole schedules, total cut path lengths, text annotations, SVG preview) OR generate valid AutoCAD DXF files from JSON geometry. Built for AI agents (MCP), n8n, Make, and CAD automation pipelines.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "CAD Drawing Analysis / Export Results",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": ["mode", "entityCount", "layerCount", "totalCutLength", "holeCount", "extents", "dxfDownloadUrl", "svgPreviewUrl"]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  }
+}
