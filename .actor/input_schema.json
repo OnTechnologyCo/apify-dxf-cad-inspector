@@ -6,9 +6,9 @@
     "mode": {
       "title": "Operation Mode",
       "type": "string",
-      "description": "Choose 'inspect' to parse an existing ASCII DXF into structured geometry/BOM/SVG, or 'generate' to create a standard AutoCAD DXF + SVG from JSON shapes.",
-      "enum": ["inspect", "generate"],
-      "default": "inspect",
+      "description": "Choose 'generate' to create a standard AutoCAD DXF + SVG from JSON shapes, or 'inspect' to parse an existing ASCII DXF into structured geometry/BOM/SVG.",
+      "enum": ["generate", "inspect"],
+      "default": "generate",
       "editor": "select"
     },
     "dxfUrl": {
@@ -26,6 +26,7 @@
     "units": {
       "title": "Drawing Units",
       "type": "string",
+      "description": "Measurement units written to DXF metadata and reported in the JSON summary.",
       "enum": ["Millimeters", "Inches", "Meters"],
       "default": "Millimeters",
       "editor": "select"
