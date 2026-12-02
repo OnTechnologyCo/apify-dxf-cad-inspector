@@ -10,16 +10,28 @@ from typing import Any
 from .dxf_engine import generate_dxf, parse_dxf, render_svg
 
 
+DEFAULT_SHAPES = [
+    {"type": "rectangle", "x": 0, "y": 0, "width": 200, "height": 120, "layer": "PLATE", "color": 4},
+    {"type": "circle", "cx": 20, "cy": 20, "r": 5, "layer": "HOLES", "color": 2},
+    {"type": "circle", "cx": 180, "cy": 20, "r": 5, "layer": "HOLES", "color": 2},
+    {"type": "circle", "cx": 20, "cy": 100, "r": 5, "layer": "HOLES", "color": 2},
+    {"type": "circle", "cx": 180, "cy": 100, "r": 5, "layer": "HOLES", "color": 2},
+    {"type": "text", "x": 0, "y": 130, "text": "MOUNTING PLATE 200x120", "height": 6, "layer": "NOTES"},
+]
+
+
 def run_core(actor_input: dict[str, Any]) -> tuple[dict[str, Any], str | None, str | None]:
-    mode = str(actor_input.get("mode", "inspect")).lower()
+    has_inspect_input = bool(actor_input.get("dxfContent") or actor_input.get("dxfUrl"))
+    default_mode = "inspect" if has_inspect_input else "generate"
+    mode = str(actor_input.get("mode", default_mode)).lower()
     units = str(actor_input.get("units", "Millimeters"))
     include_svg = bool(actor_input.get("includeSvg", True))
 
     dxf_out: str | None = None
     if mode == "generate":
-        shapes = actor_input.get("shapes") or []
+        shapes = actor_input.get("shapes") or DEFAULT_SHAPES
         if not isinstance(shapes, list) or not shapes:
-            raise ValueError("shapes must be a non-empty array in 'generate' mode.")
+            shapes = DEFAULT_SHAPES
         dxf_out = generate_dxf(shapes, units=units)
         parsed = parse_dxf(dxf_out)
     else:
@@ -60,10 +72,16 @@ async def main() -> None:
         kvs = await Actor.open_key_value_store()
         if dxf_out is not None:
             await kvs.set_value("drawing.dxf", dxf_out, content_type="application/dxf")
-            summary["dxfDownloadUrl"] = await kvs.get_public_url("drawing.dxf")
+            try:
+                summary["dxfDownloadUrl"] = await kvs.get_public_url("drawing.dxf")
+            except Exception:
+                pass
         if svg_out is not None:
             await kvs.set_value("preview.svg", svg_out, content_type="image/svg+xml")
-            summary["svgPreviewUrl"] = await kvs.get_public_url("preview.svg")
+            try:
+                summary["svgPreviewUrl"] = await kvs.get_public_url("preview.svg")
+            except Exception:
+                pass
 
         # Pay-Per-Event billing ($0.01 per DXF processed)
         try:
